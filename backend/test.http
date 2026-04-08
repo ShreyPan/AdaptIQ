@@ -1,0 +1,98 @@
+### Register
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@gmail.com",
+  "password": "password123",
+  "confirmPassword": "password123"
+}
+
+### Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@gmail.com",
+  "password": "password123"
+}
+### Get My Profile
+GET http://localhost:8080/api/users/me
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc3MzM3NDIxMywiZXhwIjoxNzczMzc3ODEzfQ.iSiOXaX92pZsJkPK9y09n4ixrvzJKC2Y3gtbc2zuEU0tBzKV14ijEkwbMBRWbk6r
+### Update My Profile
+PUT http://localhost:8080/api/users/me/profile
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc3MzM3NDIxMywiZXhwIjoxNzczMzc3ODEzfQ.iSiOXaX92pZsJkPK9y09n4ixrvzJKC2Y3gtbc2zuEU0tBzKV14ijEkwbMBRWbk6r
+
+{
+  "age": 22,
+  "weight": 75.0,
+  "height": 175.0,
+  "fitnessGoal": "strength",
+  "experienceLevel": "intermediate",
+  "daysPerWeek": 4,
+  "equipmentAccess": ["barbell", "dumbbell", "bench"]
+}
+
+### Get All Exercises
+GET http://localhost:8080/api/exercises
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc3MzM3NDIxMywiZXhwIjoxNzczMzc3ODEzfQ.iSiOXaX92pZsJkPK9y09n4ixrvzJKC2Y3gtbc2zuEU0tBzKV14ijEkwbMBRWbk6r
+
+### Create Program
+POST http://localhost:8080/api/programs/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc3MzM3NDIxMywiZXhwIjoxNzczMzc3ODEzfQ.iSiOXaX92pZsJkPK9y09n4ixrvzJKC2Y3gtbc2zuEU0tBzKV14ijEkwbMBRWbk6r
+
+{
+  "name": "My First Program",
+  "goal": "strength",
+  "weeks": []
+}
+
+### Get Active Program
+GET http://localhost:8080/api/programs/active
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc3MzM3NDIxMywiZXhwIjoxNzczMzc3ODEzfQ.iSiOXaX92pZsJkPK9y09n4ixrvzJKC2Y3gtbc2zuEU0tBzKV14ijEkwbMBRWbk6r
+### Get Program History
+GET http://localhost:8080/api/programs/history
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc3MzM3NDIxMywiZXhwIjoxNzczMzc3ODEzfQ.iSiOXaX92pZsJkPK9y09n4ixrvzJKC2Y3gtbc2zuEU0tBzKV14ijEkwbMBRWbk6r
+
+### Create Session
+POST http://localhost:8080/api/sessions
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc3MzM3NDIxMywiZXhwIjoxNzczMzc3ODEzfQ.iSiOXaX92pZsJkPK9y09n4ixrvzJKC2Y3gtbc2zuEU0tBzKV14ijEkwbMBRWbk6r
+
+{
+  "programId": "69b2d9dd95ad4165ab9549e4",
+  "weekNumber": 1,
+  "dayNumber": 1,
+  "energyLevel": 4,
+  "overallFeeling": 4,
+  "notes": "Felt strong today",
+  "exercises": [
+    {
+      "name": "Barbell Bench Press",
+      "sets": [
+        { "setNumber": 1, "reps": 8, "weight": 80.0, "rpe": 7, "completed": true },
+        { "setNumber": 2, "reps": 8, "weight": 80.0, "rpe": 8, "completed": true }
+      ]
+    }
+  ]
+}
+
+### Get Session History
+GET http://localhost:8080/api/sessions/history
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc3MzM3NDIxMywiZXhwIjoxNzczMzc3ODEzfQ.iSiOXaX92pZsJkPK9y09n4ixrvzJKC2Y3gtbc2zuEU0tBzKV14ijEkwbMBRWbk6r
+
+### Trigger Analysis
+POST http://localhost:8080/api/analysis/trigger
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc3MzM3NDIxMywiZXhwIjoxNzczMzc3ODEzfQ.iSiOXaX92pZsJkPK9y09n4ixrvzJKC2Y3gtbc2zuEU0tBzKV14ijEkwbMBRWbk6r
+
+### Get Latest Analysis
+GET http://localhost:8080/api/analysis/latest
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc3MzM3NDIxMywiZXhwIjoxNzczMzc3ODEzfQ.iSiOXaX92pZsJkPK9y09n4ixrvzJKC2Y3gtbc2zuEU0tBzKV14ijEkwbMBRWbk6r
+
+### Get Strength Trends
+GET http://localhost:8080/api/analysis/trends/Barbell Bench Press
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc3MzM3NDIxMywiZXhwIjoxNzczMzc3ODEzfQ.iSiOXaX92pZsJkPK9y09n4ixrvzJKC2Y3gtbc2zuEU0tBzKV14ijEkwbMBRWbk6r
